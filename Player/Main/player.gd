@@ -7,6 +7,7 @@ extends CharacterBody2D
 @onready var player_sprite: PlayerSprite = %PlayerSprite
 @onready var player_input: PlayerInput = %PlayerInput
 
+
 # Export Variables
 @export var movement_data: PlayerMovementData
 
@@ -33,28 +34,3 @@ func set_facing_direction() -> void:
 		player_sprite.flip_h = false
 	elif player_input.horizontal_input < 0:
 		player_sprite.flip_h = true
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#

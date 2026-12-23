@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerMovementData" format=3 uid="uid://bet7o3lm1gvou"]
+
+[ext_resource type="Script" uid="uid://c7skpdws03gae" path="res://Player/PlayerResources/player_movement_data.gd" id="1_wy4pn"]
+
+[resource]
+script = ExtResource("1_wy4pn")
+run_speed = 90.0
+ground_acceleration = 10.0
+ground_friction = 5.0
+metadata/_custom_type_script = "uid://c7skpdws03gae"

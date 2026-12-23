@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Sandbox Prototype"
+config/name="Platformer Prototype"
 config/features=PackedStringArray("4.8", "Mobile")
 
 [display]
