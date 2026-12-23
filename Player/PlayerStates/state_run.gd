@@ -23,7 +23,7 @@ func on_physics_process(_delta: float) -> void:
 
 #---------------------------------------------------------------------------------------------------
 
-func on_unhandle_input(_event: InputEvent) -> void:
+func on_unhandled_input(_event: InputEvent) -> void:
 	pass
 
 #---------------------------------------------------------------------------------------------------

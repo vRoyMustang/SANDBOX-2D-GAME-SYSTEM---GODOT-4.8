@@ -65,7 +65,7 @@ func _physics_process(delta: float) -> void:
 # unhandled: si hay un inventario/menu abierto que consuma el input, el estado no lo recibe
 func _unhandled_input(event: InputEvent) -> void:
 	if current_state:
-		current_state.on_unhandle_input(event)
+		current_state.on_unhandled_input(event)
 
 
 ## Uso: state_machine.change_to(PlayerStates.MoveState)
