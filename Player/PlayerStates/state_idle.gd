@@ -14,7 +14,9 @@ func on_process(_delta: float) -> void:
 #---------------------------------------------------------------------------------------------------
 
 func on_physics_process(_delta: float) -> void:
-	if player_node.player_input.movement_input != Vector2.ZERO:
+	p_sprite.play_anim(PlayerAnimations.IdleAnim)
+	
+	if p_input.movement_input != Vector2.ZERO:
 		state_machine.change_to(PlayerStates.RunState)
 		return
 

@@ -22,17 +22,23 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	player_input.update_input()
+	set_facing_direction()
 	move_and_slide()
 
 
 #---------------------------------------------------------------------------------------------------
 
-
 func set_facing_direction() -> void:
-	if player_input.horizontal_input > 0:
-		player_sprite.flip_h = false
-	elif player_input.horizontal_input < 0:
+	var dead_mouse_zone := 5.0
+	var diff_x = get_global_mouse_position().x - global_position.x
+	
+	if abs(diff_x) <= dead_mouse_zone:
+		return
+	
+	if diff_x < 0:
 		player_sprite.flip_h = true
+	else:
+		player_sprite.flip_h = false
 
 
 

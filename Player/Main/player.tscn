@@ -65,7 +65,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle_anim",
-"speed": 7.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -82,7 +82,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run_anim",
-"speed": 7.0
+"speed": 6.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
@@ -98,7 +98,6 @@ metadata/_edit_group_ = true
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_bqsbk")
 animation = &"idle_anim"
-frame_progress = 0.33730683
 script = ExtResource("3_wmivl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882036554]

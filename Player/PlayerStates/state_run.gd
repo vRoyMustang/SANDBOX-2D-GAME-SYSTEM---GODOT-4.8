@@ -14,9 +14,10 @@ func on_process(_delta: float) -> void:
 #---------------------------------------------------------------------------------------------------
 
 func on_physics_process(_delta: float) -> void:
-	player_node.velocity.x = player_node.player_input.horizontal_input * player_node.movement_data.run_speed
+	p_sprite.play_anim(PlayerAnimations.RunAnim)
+	p_node.velocity = p_input.movement_input * p_node.movement_data.run_speed
 	
-	if player_node.player_input.movement_input == Vector2.ZERO and player_node.velocity.x == 0.0:
+	if p_input.movement_input == Vector2.ZERO and p_node.velocity.x == 0.0:
 		state_machine.change_to(PlayerStates.IdleState)
 		return
 
