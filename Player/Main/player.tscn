@@ -11,9 +11,9 @@
 
 [sub_resource type="Resource" id="Resource_36b3i"]
 script = ExtResource("2_5f6ir")
-run_speed = 90.0
-ground_acceleration = 10.0
-ground_friction = 5.0
+run_speed = 75.0
+ground_acceleration = 750.0
+ground_friction = 350.0
 metadata/_custom_type_script = "uid://c7skpdws03gae"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukx5y"]
@@ -92,6 +92,7 @@ size = Vector2(7, 15)
 motion_mode = 1
 script = ExtResource("1_glye4")
 movement_data = SubResource("Resource_36b3i")
+dead_mouse_zone = 10.0
 metadata/_edit_group_ = true
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=850516243]

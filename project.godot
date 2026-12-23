@@ -13,10 +13,6 @@ config_version=5
 config/name="Sandbox Prototype"
 config/features=PackedStringArray("4.8", "Mobile")
 
-[debug]
-
-gdscript/warnings/unsafe_method_access=1
-
 [display]
 
 window/size/viewport_width=640

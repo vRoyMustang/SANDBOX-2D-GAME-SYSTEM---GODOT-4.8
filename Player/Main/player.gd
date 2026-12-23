@@ -9,6 +9,7 @@ extends CharacterBody2D
 
 # Export Variables
 @export var movement_data: PlayerMovementData
+@export var dead_mouse_zone: float = 5.0
 
 
 #---------------------------------------------------------------------------------------------------
@@ -29,8 +30,7 @@ func _physics_process(_delta: float) -> void:
 #---------------------------------------------------------------------------------------------------
 
 func set_facing_direction() -> void:
-	var dead_mouse_zone := 5.0
-	var diff_x = get_global_mouse_position().x - global_position.x
+	var diff_x: float = get_global_mouse_position().x - global_position.x
 	
 	if abs(diff_x) <= dead_mouse_zone:
 		return

@@ -5,6 +5,7 @@ extends PlayerBaseState
 
 func enter() -> void:
 	print("Current State: %s" % self.name)
+	p_sprite.play_anim(PlayerAnimations.IdleAnim)
 
 #---------------------------------------------------------------------------------------------------
 
@@ -14,8 +15,6 @@ func on_process(_delta: float) -> void:
 #---------------------------------------------------------------------------------------------------
 
 func on_physics_process(_delta: float) -> void:
-	p_sprite.play_anim(PlayerAnimations.IdleAnim)
-	
 	if p_input.movement_input != Vector2.ZERO:
 		state_machine.change_to(PlayerStates.RunState)
 		return
