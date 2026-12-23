@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c5evvp5djl8ts"]
+
+[ext_resource type="Script" uid="uid://de1u7mfjgcdh2" path="res://Player/Main/player.gd" id="1_glye4"]
+[ext_resource type="Script" uid="uid://hxlaghuofsg6" path="res://Player/PlayerComponents/player_input.gd" id="2_1lbon"]
+[ext_resource type="Script" uid="uid://c7skpdws03gae" path="res://Player/PlayerResources/player_movement_data.gd" id="2_5f6ir"]
+[ext_resource type="Script" uid="uid://b0s74vxxvtvcr" path="res://StateMachine/state_machine.gd" id="2_i35ke"]
+[ext_resource type="Script" uid="uid://1akuyvwtlvb2" path="res://Player/PlayerStates/state_idle.gd" id="3_1lbon"]
+[ext_resource type="Texture2D" uid="uid://0adjnfd2gu0" path="res://Sprites/CharacterTemplate.png" id="3_36b3i"]
+[ext_resource type="Script" uid="uid://c7vvfrx1v4o2j" path="res://Player/PlayerComponents/player_sprite.gd" id="3_wmivl"]
+[ext_resource type="Script" uid="uid://vkjthyxbcvnv" path="res://Player/PlayerStates/state_run.gd" id="4_wmivl"]
+
+[sub_resource type="Resource" id="Resource_36b3i"]
+script = ExtResource("2_5f6ir")
+run_speed = 90.0
+ground_acceleration = 10.0
+ground_friction = 5.0
+metadata/_custom_type_script = "uid://c7skpdws03gae"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukx5y"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6jcp"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxe4t"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfmrn"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6pja"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6mn8"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id02r"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydjk4"]
+atlas = ExtResource("3_36b3i")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqsbk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukx5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6jcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxe4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfmrn")
+}],
+"loop": 1,
+"name": &"idle_anim",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6pja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6mn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id02r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydjk4")
+}],
+"loop": 1,
+"name": &"run_anim",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
+size = Vector2(7, 15)
+
+[node name="Player" type="CharacterBody2D" unique_id=319967717]
+motion_mode = 1
+script = ExtResource("1_glye4")
+movement_data = SubResource("Resource_36b3i")
+metadata/_edit_group_ = true
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=850516243]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_bqsbk")
+animation = &"idle_anim"
+frame_progress = 0.33730683
+script = ExtResource("3_wmivl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882036554]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_x3wgy")
+
+[node name="PlayerComponents" type="Node" parent="." unique_id=1031549238]
+
+[node name="PlayerInput" type="Node" parent="PlayerComponents" unique_id=274767568]
+unique_name_in_owner = true
+script = ExtResource("2_1lbon")
+
+[node name="LocomotionMachine" type="Node" parent="." unique_id=732956171 node_paths=PackedStringArray("default_state")]
+unique_name_in_owner = true
+script = ExtResource("2_i35ke")
+default_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="LocomotionMachine" unique_id=1109028476]
+script = ExtResource("3_1lbon")
+
+[node name="RunState" type="Node" parent="LocomotionMachine" unique_id=1472280607]
+script = ExtResource("4_wmivl")
