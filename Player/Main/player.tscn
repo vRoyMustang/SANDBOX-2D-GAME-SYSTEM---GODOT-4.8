@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://0adjnfd2gu0" path="res://Sprites/CharacterTemplate.png" id="3_36b3i"]
 [ext_resource type="Script" uid="uid://c7vvfrx1v4o2j" path="res://Player/PlayerComponents/player_sprite.gd" id="3_wmivl"]
 [ext_resource type="Script" uid="uid://vkjthyxbcvnv" path="res://Player/PlayerStates/state_run.gd" id="4_wmivl"]
+[ext_resource type="Script" uid="uid://ua846qkfu83m" path="res://Interaction/interaction_detector.gd" id="5_ukx5y"]
 
 [sub_resource type="Resource" id="Resource_36b3i"]
 script = ExtResource("2_5f6ir")
@@ -88,6 +89,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3wgy"]
 size = Vector2(7, 15)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_36b3i"]
+radius = 20.0
+
 [node name="Player" type="CharacterBody2D" unique_id=319967717]
 motion_mode = 1
 script = ExtResource("1_glye4")
@@ -104,6 +108,15 @@ script = ExtResource("3_wmivl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882036554]
 position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_x3wgy")
+
+[node name="InteractionDetector" type="Area2D" parent="." unique_id=233523321]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_ukx5y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector" unique_id=178171018]
+shape = SubResource("CircleShape2D_36b3i")
+debug_color = Color(0.99215686, 0, 0, 0.41960785)
 
 [node name="PlayerComponents" type="Node" parent="." unique_id=1031549238]
 

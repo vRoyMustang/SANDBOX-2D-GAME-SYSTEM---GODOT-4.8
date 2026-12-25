@@ -4,7 +4,6 @@ extends PlayerBaseState
 #---------------------------------------------------------------------------------------------------
 
 func enter() -> void:
-	print("Current State: %s" % self.name)
 	p_sprite.play_anim(PlayerAnimations.IdleAnim)
 
 #---------------------------------------------------------------------------------------------------

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b5seuguh1pjef"]
+
+[ext_resource type="Script" uid="uid://50dsgh6wqy08" path="res://World/Sign/sign.gd" id="1_8kqb5"]
+[ext_resource type="Script" uid="uid://b8w3urfv3fgv" path="res://Interaction/interactable.gd" id="1_rtdq6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r16bl"]
+
+[sub_resource type="Gradient" id="Gradient_8kqb5"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t4d8x"]
+gradient = SubResource("Gradient_8kqb5")
+width = 16
+height = 16
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1y71"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0viwx"]
+radius = 15.0
+
+[node name="Sign" type="StaticBody2D" unique_id=844040381]
+collision_layer = 2
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_r16bl")
+script = ExtResource("1_8kqb5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=463591976]
+texture = SubResource("GradientTexture2D_t4d8x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1634991064]
+shape = SubResource("RectangleShape2D_w1y71")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=822499785]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_rtdq6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1231362579]
+shape = SubResource("CircleShape2D_0viwx")
+debug_color = Color(0.63529414, 0, 0, 0.41960785)

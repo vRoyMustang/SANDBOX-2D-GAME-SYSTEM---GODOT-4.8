@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://xao65x1gy1mi"]
+
+[ext_resource type="PackedScene" uid="uid://b5seuguh1pjef" path="res://World/Sign/sign.tscn" id="1_4jolq"]
+[ext_resource type="PackedScene" uid="uid://c5evvp5djl8ts" path="res://Player/Main/player.tscn" id="1_r0xsm"]
+
+[node name="Prototype Scene" type="Node2D" unique_id=1147914950]
+
+[node name="Sign2" parent="." unique_id=844040381 instance=ExtResource("1_4jolq")]
+position = Vector2(300, 60)
+sign_text = "Hola"
+
+[node name="Sign" parent="." unique_id=1973136273 instance=ExtResource("1_4jolq")]
+position = Vector2(340, 60)
+sign_text = "Adios"
+
+[node name="Player" parent="." unique_id=319967717 instance=ExtResource("1_r0xsm")]
+position = Vector2(320, 16)
