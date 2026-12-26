@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://by046xvjjlw7q"]
+
+[ext_resource type="Script" uid="uid://cc76fvsqh7q0h" path="res://Items/Data/item_data.gd" id="1_s4be7"]
+
+[sub_resource type="Gradient" id="Gradient_s4be7"]
+offsets = PackedFloat32Array(0, 0.99598396, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.1124498, 0.1124498, 0.1124498, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1csp8"]
+gradient = SubResource("Gradient_s4be7")
+width = 8
+height = 8
+
+[resource]
+script = ExtResource("1_s4be7")
+id = &"stone"
+display_name = "Stone"
+icon = SubResource("GradientTexture2D_1csp8")
+metadata/_custom_type_script = "uid://cc76fvsqh7q0h"

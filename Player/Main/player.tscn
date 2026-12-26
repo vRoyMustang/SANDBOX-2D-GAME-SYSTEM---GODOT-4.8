@@ -93,6 +93,7 @@ size = Vector2(7, 15)
 radius = 20.0
 
 [node name="Player" type="CharacterBody2D" unique_id=319967717]
+collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_glye4")
 movement_data = SubResource("Resource_36b3i")

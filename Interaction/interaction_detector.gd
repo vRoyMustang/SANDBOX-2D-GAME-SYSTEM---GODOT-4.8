@@ -9,7 +9,7 @@ extends Area2D
 
 ## Funciones ---------------------------------------------------------------------------------------
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_released("interact"): return
+	if not event.is_action_pressed("interact"): return
 	
 	var hovered_interactuable: Interactable = get_hovered_interactuable()
 	
@@ -19,27 +19,29 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func get_hovered_interactuable() -> Interactable:
-	var candidates: Array[Area2D] = get_overlapping_areas()
+	# MOUSE POSITION - SETUP
 	var mouse_position: Vector2 = get_global_mouse_position()
-	var query := PhysicsPointQueryParameters2D.new()
-	var selected: Interactable = null
-	var closest_distance: float = INF
 	
-	if candidates.is_empty(): return
 	
+	# QUERY SETUP
+	var query: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
 	query.position = mouse_position
-	query.collision_mask = 2 # NUMERO IMAGINARIO: LOS OBJETOS ESTAN EN COLLISION MASK NUMERO 2
+	query.collision_mask = collision_mask
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	
-	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_point(query, 32)
 	
-	for hit in hits:
-		var interactuable: Interactable = hit.collider 
+	# INTERACTABLES SETUP - GET_WORLD_2D()
+	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_point(query)
+	var selected: Interactable = null
+	var closest_distance: float = INF
+	
+	
+	
+	for hit: Dictionary in hits:
+		var interactuable: Interactable = hit["collider"] as Interactable
 		
-		if interactuable == null: return
-		
-		if not candidates.has(interactuable): continue
+		if interactuable == null or not overlaps_area(interactuable): continue
 		
 		var distance: float = mouse_position.distance_squared_to(interactuable.global_position)
 		

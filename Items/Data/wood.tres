@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://brasjncwkmd6h"]
+
+[ext_resource type="Script" uid="uid://cc76fvsqh7q0h" path="res://Items/Data/item_data.gd" id="1_s10vd"]
+
+[sub_resource type="Gradient" id="Gradient_s10vd"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wo1da"]
+gradient = SubResource("Gradient_s10vd")
+width = 8
+height = 8
+
+[resource]
+script = ExtResource("1_s10vd")
+id = &"wood"
+display_name = "Wood"
+icon = SubResource("GradientTexture2D_wo1da")
+metadata/_custom_type_script = "uid://cc76fvsqh7q0h"
