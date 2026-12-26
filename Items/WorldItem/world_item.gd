@@ -19,7 +19,9 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	var player: Player = body as Player
 	
-	if player == null: return
+	if player == null or item_data == null: return
 	
-	print("Recogistes %d de %s " % [quantity, item_data.display_name])
-	queue_free()
+	quantity = player.inventory.add_item(item_data, quantity)
+	
+	if quantity <= 0:
+		queue_free()

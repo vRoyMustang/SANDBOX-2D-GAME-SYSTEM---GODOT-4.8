@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://c7vvfrx1v4o2j" path="res://Player/PlayerComponents/player_sprite.gd" id="3_wmivl"]
 [ext_resource type="Script" uid="uid://vkjthyxbcvnv" path="res://Player/PlayerStates/state_run.gd" id="4_wmivl"]
 [ext_resource type="Script" uid="uid://ua846qkfu83m" path="res://Interaction/interaction_detector.gd" id="5_ukx5y"]
+[ext_resource type="Script" uid="uid://dj63o25fwes37" path="res://Inventory/inventory.gd" id="7_f6jcp"]
 
 [sub_resource type="Resource" id="Resource_36b3i"]
 script = ExtResource("2_5f6ir")
@@ -124,6 +125,10 @@ debug_color = Color(0.99215686, 0, 0, 0.41960785)
 [node name="PlayerInput" type="Node" parent="PlayerComponents" unique_id=274767568]
 unique_name_in_owner = true
 script = ExtResource("2_1lbon")
+
+[node name="Inventory" type="Node" parent="PlayerComponents" unique_id=281816329]
+unique_name_in_owner = true
+script = ExtResource("7_f6jcp")
 
 [node name="LocomotionMachine" type="Node" parent="." unique_id=732956171 node_paths=PackedStringArray("default_state")]
 unique_name_in_owner = true

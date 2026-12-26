@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var locomotion_state_machine: StateMachine = %LocomotionMachine
 @onready var player_sprite: PlayerSprite = %PlayerSprite
 @onready var player_input: PlayerInput = %PlayerInput
+@onready var inventory: Inventory = %Inventory
 
 # Export Variables
 @export var movement_data: PlayerMovementData

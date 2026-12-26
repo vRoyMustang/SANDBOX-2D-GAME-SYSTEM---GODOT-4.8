@@ -1,19 +1,33 @@
 [gd_scene format=3 uid="uid://xao65x1gy1mi"]
 
 [ext_resource type="PackedScene" uid="uid://c5evvp5djl8ts" path="res://Player/Main/player.tscn" id="1_r0xsm"]
+[ext_resource type="PackedScene" uid="uid://d3li0j4nj3oss" path="res://Inventory/inventory.tscn" id="1_sf1jn"]
 [ext_resource type="PackedScene" uid="uid://2wtd18dactyy" path="res://Items/WorldItem/world_item.tscn" id="2_8me77"]
 [ext_resource type="Resource" uid="uid://by046xvjjlw7q" path="res://Items/Data/stone.tres" id="3_sf1jn"]
-[ext_resource type="Resource" uid="uid://brasjncwkmd6h" path="res://Items/Data/wood.tres" id="4_5i353"]
 
 [node name="Prototype Scene" type="Node2D" unique_id=1147914950]
 
+[node name="GAME UI" parent="." unique_id=1691957456 instance=ExtResource("1_sf1jn")]
+
 [node name="Player" parent="." unique_id=319967717 instance=ExtResource("1_r0xsm")]
-position = Vector2(320, 16)
+position = Vector2(320, 150)
 
 [node name="Area2D" parent="." unique_id=1993679505 instance=ExtResource("2_8me77")]
-position = Vector2(367, 68)
+position = Vector2(365, 160)
 item_data = ExtResource("3_sf1jn")
+quantity = 999
 
-[node name="Area2D2" parent="." unique_id=164379579 instance=ExtResource("2_8me77")]
-position = Vector2(279, 74)
-item_data = ExtResource("4_5i353")
+[node name="Area2D3" parent="." unique_id=889616096 instance=ExtResource("2_8me77")]
+position = Vector2(319, 211)
+item_data = ExtResource("3_sf1jn")
+quantity = 999
+
+[node name="Area2D4" parent="." unique_id=547718643 instance=ExtResource("2_8me77")]
+position = Vector2(319, 211)
+item_data = ExtResource("3_sf1jn")
+quantity = 999
+
+[node name="Area2D5" parent="." unique_id=1052925725 instance=ExtResource("2_8me77")]
+position = Vector2(319, 211)
+item_data = ExtResource("3_sf1jn")
+quantity = 999
