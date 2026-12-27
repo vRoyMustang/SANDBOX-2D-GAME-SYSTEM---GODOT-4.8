@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dfr6wo83qxnal"]
+
+[ext_resource type="Script" uid="uid://c807nwjhdb4k5" path="res://UI/InventorySlot/inventory_slot_ui.gd" id="1_flgjv"]
+
+[node name="InventorySlot" type="Panel" unique_id=1932209961]
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_flgjv")
+
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=478055660]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="." unique_id=1453285447]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_top = -8.0
+offset_right = 4.0
+offset_bottom = 6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "999"
+horizontal_alignment = 1
+vertical_alignment = 1

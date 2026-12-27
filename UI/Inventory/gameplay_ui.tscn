@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d3li0j4nj3oss"]
+
+[ext_resource type="Script" uid="uid://cn0qgsxsaxxjd" path="res://UI/GameplayUI/gameplay_ui.gd" id="1_iqkum"]
+[ext_resource type="Script" uid="uid://bgh4pghqg2wif" path="res://UI/Inventory/hot_bar.gd" id="2_lmr56"]
+[ext_resource type="PackedScene" uid="uid://dfr6wo83qxnal" path="res://UI/InventorySlot/inventory_slot.tscn" id="3_l08wy"]
+
+[node name="Gameplay UI" type="CanvasLayer" unique_id=1691957456]
+script = ExtResource("1_iqkum")
+
+[node name="HotBar" type="GridContainer" parent="." unique_id=609152088]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.5
+offset_top = -25.0
+offset_right = 102.5
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 5
+columns = 10
+script = ExtResource("2_lmr56")
+slot_scene = ExtResource("3_l08wy")
